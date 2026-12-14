@@ -1,6 +1,0 @@
-numbot.cn {
-    request_body {
-        max_size 8MiB
-    }
-    reverse_proxy app:3000
-}

@@ -60,7 +60,7 @@ svg{display:inline-block;width:1.24em;height:1.24em;flex-shrink:0;vertical-align
 .light{background:#ffffffc9;box-shadow:inset 0 0 0 1px #fff,0 3px 14px #2947840a}
 .light:hover{background:white}
 .outline{box-shadow:inset 0 0 0 1px #d3dcec;background:white}
-.hero{background:#dceefe url(/sky.webp) center center / 100% 100% no-repeat;
+.hero{background:#dceefe url(./sky.webp) center center / 100% 100% no-repeat;
   height:clamp(500px,43.3vw,915px);display:flex;align-items:center}
 .hero .wrap{padding-bottom:4.5vw}
 .eyebrow{
@@ -87,7 +87,7 @@ svg{display:inline-block;width:1.24em;height:1.24em;flex-shrink:0;vertical-align
 .card:nth-child(2){--tint:#efe8ff;--accent:#6947cd;--side:50%;background:linear-gradient(110deg,#faf8ff,var(--tint))}
 .card:nth-child(3){--tint:#d9f6fb;--accent:#007888;--side:100%;background:linear-gradient(110deg,#f5fcfe,var(--tint))}
 .art{position:absolute;right:3%;top:18%;width:36%;aspect-ratio:1;z-index:-1;
-  background:url(/capabilities.webp) var(--side) center/300% auto no-repeat;transition:transform .45s}
+  background:url(./capabilities.webp) var(--side) center/300% auto no-repeat;transition:transform .45s}
 .card h3{font-size:clamp(1.3rem,1.65vw,1.75rem);margin:4px 0 12px;max-width:68%}
 .card p{text-wrap:balance;line-height:1.75;font-size:.97rem;max-width:64%;margin-bottom:24px}
 .example{margin-top:auto;font-size:.91rem;font-weight:500;color:var(--accent)}
@@ -218,7 +218,7 @@ input,textarea{padding:14px 16px;border-radius:14px;border:1px solid #d1daec;min
   .hero{position:relative;height:calc(297px + 73vw);isolation:isolate;align-items:flex-start;
     background:linear-gradient(160deg,#e0efff,#f1f8ff 27%,#9eccfc 65%,#90c3ff)}
   .hero::before{content:'';z-index:-1;position:absolute;inset:auto 0 0;height:74vw;
-    background:url(/sky.webp) right bottom/auto 100% no-repeat;mask-image:linear-gradient(transparent,#0007 10%,#000 22%)}
+    background:url(./sky.webp) right bottom/auto 100% no-repeat;mask-image:linear-gradient(transparent,#0007 10%,#000 22%)}
   .hero .wrap{padding:46px 0 0;width:94%;text-align:center}
   .hero h1{font-size:clamp(3.4rem,13vw,4.6rem);margin:16px 0 12px}
   .hero p,:lang(en) .hero p{font-size:clamp(.98rem,3.9vw,1.16rem);max-width:100%;letter-spacing:0}
