@@ -247,7 +247,7 @@ const talkLabel = () => t('开始对话','Start chatting')
 const consoleLabel = () => t('控制台','Console')
 function bubble(content, assistant, image, demo=false){
   return `<article class="bubble ${assistant?'answer':'question'}">
-    <div class="tools"><strong>${assistant ? `<img src="/logo.svg" alt=""> Numbot AI ${demo ? t('· 示例回答','· Sample answer'):''}` : t('你','You')}</strong>${assistant?copyButton():''}</div>
+    <div class="tools"><strong>${assistant ? `<img src="./logo.svg" alt=""> Numbot AI ${demo ? t('· 示例回答','· Sample answer'):''}` : t('你','You')}</strong>${assistant?copyButton():''}</div>
     ${image?`<img class="attachment" src="${escapeHTML(image)}" alt="${t('问题附图','Attached image')}">`:''}
     <pre>${escapeHTML(content)}</pre></article>`
 }
@@ -259,7 +259,7 @@ function playground(id) {
     const [,q,a] = list[index]
     page.innerHTML = title(t('模型体验','Playground'),t('以下为预设示例，未调用实时模型。','These curated examples do not use live inference.'))+
       `<div class="pills">${list.map(([label],i)=>`<a href="#play/${presets[i]}" ${index===i?'aria-current="page"':''}>${label}</a>`).join('')}</div>
-      <div class="panel conversation">${bubble(q,false,index===0?'/sky.webp':'')}${bubble(a,true,null,true)}</div>
+      <div class="panel conversation">${bubble(q,false,index===0?'./sky.webp':'')}${bubble(a,true,null,true)}</div>
       <div class="row"><p>${key ? t('已连接','Connected') : status()}</p>
       ${key ? link('play',talkLabel()) : cfg.live ? link('console',t('连接 API 密钥','Connect key')):link('docs',t('查看 API 文档','API docs'),'outline')}</div>`
     return
@@ -472,13 +472,15 @@ function render(scroll=true) {
 }
 window.addEventListener('hashchange',()=>render())
 render()
-try {
-  const response=await fetch('/api/config',{cache:'no-store',signal:AbortSignal.timeout(4500)})
-  if (response.ok && response.headers.get('content-type')?.includes('application/json')) {
-    const data = await response.json()
-    if (typeof data.live==='boolean' && /^[\w./-]+$/.test(data.model)) {
-      cfg=data
-      render(false)
+if (!document.documentElement.hasAttribute('data-static')) {
+  try {
+    const response=await fetch('/api/config',{cache:'no-store',signal:AbortSignal.timeout(4500)})
+    if (response.ok && response.headers.get('content-type')?.includes('application/json')) {
+      const data = await response.json()
+      if (typeof data.live==='boolean' && /^[\w./-]+$/.test(data.model)) {
+        cfg=data
+        render(false)
+      }
     }
-  }
-} catch { /* Static previews remain in example mode without a gateway. */ }
+  } catch { /* Keep examples available when the gateway is unreachable. */ }
+}

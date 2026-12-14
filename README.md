@@ -4,13 +4,15 @@
 
 面向 `numbot.cn` 的中英文多模态模型官网、体验页和邀请制 API 网关。首版面向单台服务器和有限数量的受邀用户。仓库不包含模型权重、生产密钥或用户数据。
 
+[访问 GitHub Pages 静态官网](https://b8vipvip.github.io/numbotai/) · [模型示例](https://b8vipvip.github.io/numbotai/#play) · [API 文档](https://b8vipvip.github.io/numbotai/#docs)
+
 ![Numbot AI 官网主视觉](public/sky.webp)
 
 ## 三种运行状态
 
 | 状态 | 配置 | 访客可见内容 |
 | --- | --- | --- |
-| 展示 | 默认值或单独托管 `public/` | 首页、三组静态示例、API 文档、价格状态、数据与隐私、使用条款。静态托管没有服务端接口 |
+| 展示 | 默认值或单独托管 `pages-dist/` | 首页、三组静态示例、API 文档、价格状态、数据与隐私、使用条款。静态托管没有服务端接口 |
 | 邀请测试 | 填写上游地址、模型 ID、真实数据处理说明，按需启用图片 | 使用受邀密钥查看本月用量，发起多轮对话、上传图片、停止生成。未连接的访客仍然可以看示例 |
 | 平台接入 | 完成实测与审核准备，填写真实元数据，再开启 `PROVIDER_LISTING` | `GET /v1/models` 发布 OpenRouter v2.4 目录格式，平台接入仍需单独申请 |
 
@@ -27,7 +29,13 @@ npm run check
 npm start
 ```
 
-打开 [本地首页](http://127.0.0.1:3000/)。页面路由为 `/#play`、`/#docs`、`/#pricing`、`/#console`、`/#privacy` 和 `/#terms`。静态页面使用根路径，不适合直接部署到二级目录。GitHub Actions 在推送 main 或发起 PR 后运行测试、构建 Docker 镜像、检查容器健康状态及 Caddy 配置。
+打开 [本地首页](http://127.0.0.1:3000/)。页面路由为 `/#play`、`/#docs`、`/#pricing`、`/#console`、`/#privacy` 和 `/#terms`。前端资源使用相对路径，可部署到项目子目录。GitHub Actions 在推送 main 或发起 PR 后运行测试、构建 Docker 镜像、检查容器健康状态及 Caddy 配置。
+
+## GitHub Pages 静态官网
+
+公开站点由 `gh-pages` 分支根目录发布。请在 `main` 修改 `public/` 中的源码。主分支的 CI 通过后会重新生成静态目录，产物变化时快进更新发布分支并请求 GitHub 构建。发布失败时可从 Actions 重新运行。仅主分支推送具备发布权限。
+
+本地运行 `npm run build:pages` 生成 `pages-dist/`。构建只输出 HTML、CSS、浏览器脚本、图片、站点地图、robots.txt 和 `.nojekyll`。可通过 `PAGES_BASE_URL` 调整规范网址。页面中的 API 示例沿用计划中的服务地址，静态版不连接网关、不接收密钥，也不发送推理请求。实际推理及账户功能仍需独立服务。
 
 ## 架构
 
