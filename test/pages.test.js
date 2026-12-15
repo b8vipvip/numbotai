@@ -57,3 +57,18 @@ test('the standalone homepage points to the published product center and its fou
   }
   assert.ok(!html.includes('href="./products/'))
 })
+
+test('Pages requests scripts and styles by the content of each published asset',async t=>{
+  const {createHash} = await import('node:crypto')
+  const dir = output(t)
+  buildPages(dir)
+  for (const folder of ['']) {
+    const html = readFileSync(join(dir,folder,'index.html'),'utf8')
+    const assets = readdirSync(join(dir,folder)).filter(name=>/\.(js|css)$/.test(name))
+    assert.ok(assets.length>=2)
+    for (const asset of assets) {
+      const hash = createHash('sha256').update(readFileSync(join(dir,folder,asset))).digest('hex')
+      assert.ok(html.includes('"./'+asset+'?v='+hash.slice(0,12)+'"'),folder+'/'+asset)
+    }
+  }
+})
