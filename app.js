@@ -146,7 +146,11 @@ function home() {
   drawCode($('#quick'))
   const answers = [
     [t('如何体验 Numbot AI？','How do I try Numbot AI?'),
-     t('在「立即体验」中选择图像、对话或代码示例。示例为预先编写的内容，不消耗额度。','Choose a visual, conversation or code example in the playground. These curated examples use no tokens.')],
+     t('选择图像、对话或代码示例，查看输入和回答。预设示例不消耗额度。','Explore sample inputs and responses for vision, chat and coding. The examples use no tokens.')+
+       ` <a class="text" href="#play">${t('体验模型','Try the model')}</a>`],
+    [t('如何找到适合我的产品？','How do I find the right product?'),
+     t('按场景、功能或产品名称搜索，例如“千牛”或“API”。勾选两到三个产品，可以对比用途、适用人群和使用方式。','Search by task, feature or product name. Select two or three products to compare their use cases, audiences and platforms.')+
+       ` <a class="text" href="https://b8vipvip.github.io/numbot/products/">${t('进入产品中心','Browse products in Chinese')}</a>`],
     [t('如何获取 API 密钥？','How do I get an API key?'),status()+' '+getAccess()],
     [t('可以使用现有的 OpenAI SDK 吗？','Can I use the OpenAI SDK?'),
      t('可以。接口采用 Chat Completions 格式。开放后，在服务端替换 Base URL、模型 ID 和密钥即可。','Yes. The API uses Chat Completions. Once connected, change your server’s base URL, model ID and key.')],
