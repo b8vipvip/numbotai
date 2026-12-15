@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1">
   <title>Numbot AI · 多模态大模型</title>
-  <meta name="description" content="探索 Numbot AI 多模态大模型的视觉理解、自然语言对话与代码生成示例，查看 API 文档和使用价格。">
+  <meta name="description" content="探索 Numbot AI 多模态大模型的视觉理解、自然语言对话与代码生成示例，体验 Numbot 产品，浏览 API 文档与价格。">
   <meta name="theme-color" content="#ffffff">
   <link rel="canonical" href="https://numbot.cn/">
   <meta property="og:url" content="https://numbot.cn/">
@@ -24,6 +24,7 @@
       <nav id="nav" aria-label="Main">
         <a href="#home" data-en="Home">首页</a>
         <a href="#capabilities" data-en="Capabilities">模型能力</a>
+        <a href="https://b8vipvip.github.io/numbot/products/" data-en="Products">产品中心</a>
         <a href="#docs" data-en="API docs">API 文档</a>
         <a href="#pricing" data-en="Pricing">价格</a>
       </nav>
@@ -34,7 +35,7 @@
             <button data-lang="0">简体中文</button><button data-lang="1">English</button>
           </div>
         </div>
-        <a class="button dark" href="#console"><i data-icon="grid"></i><span data-en="Console">控制台</span></a>
+        <a class="button dark" href="#console"><i data-icon="terminal"></i><span data-en="Console">控制台</span></a>
         <button id="menu" aria-label="Menu" aria-controls="nav" aria-expanded="false"><i data-icon="menu"></i></button>
       </div>
     </div>
@@ -45,15 +46,18 @@
         <div class="wrap">
           <div class="eyebrow"><i data-icon="spark"></i><span data-en="Multimodal AI model">多模态大模型</span></div>
           <h1>Numbot <span>AI</span></h1>
-          <p data-en="Explore images, words and code in one conversation.">看懂图像，理解语言，与你一起创造。</p>
+          <p data-en="Explore images, language and code in one conversation.">看懂图像，理解语言，写出代码。</p>
           <div class="actions">
-            <a href="#play" class="button primary"><i data-icon="chat"></i><span data-en="Try Numbot">立即体验</span></a>
-            <a href="#docs" class="button light"><i data-icon="code"></i><span data-en="API docs">API 文档</span></a>
+            <a href="#play" class="button primary"><i data-icon="chat"></i><span data-en="Try the model">体验模型</span></a>
+            <a href="https://b8vipvip.github.io/numbot/products/" class="button light"><i data-icon="grid"></i><span data-en="Products">产品中心</span></a>
           </div>
         </div>
       </section>
       <section id="capabilities" class="wrap">
-        <h2 data-en="Model capabilities">模型能力</h2>
+        <div class="section-title">
+          <h2 data-en="Model capabilities">模型能力</h2>
+          <a class="text examples-link" href="#play"><i data-icon="play"></i><span data-en="Try the examples">体验示例</span></a>
+        </div>
         <div class="cards">
           <a href="#play/vision" class="card">
             <span class="art"></span>
@@ -70,7 +74,7 @@
           <a href="#play/code" class="card">
             <span class="art"></span>
             <h3 data-en="Code generation">代码生成</h3>
-            <p data-en="Describe a task and explore the solution.">用自然语言描述需求，生成代码</p>
+            <p data-en="Describe a task and explore the solution.">描述需求，生成并解释代码</p>
             <span class="example" data-en="View example">查看示例</span>
           </a>
         </div>
@@ -86,6 +90,18 @@
           <div id="quick"></div>
         </div>
       </section>
+      <section class="wrap collection" aria-labelledby="collection-title">
+        <div class="section-title">
+          <h2 id="collection-title" data-en="Featured products">精选产品</h2>
+          <a class="text" href="https://b8vipvip.github.io/numbot/products/" data-en="Explore all products">浏览全部产品</a>
+        </div>
+        <div class="suite">
+          <a href="https://b8vipvip.github.io/numbot/products/#product/chat2api"><i data-icon="code"></i><h3>chat2api</h3><p data-en="Manage model endpoints and workers in one place.">统一管理模型接口与工作节点。</p></a>
+          <a href="https://b8vipvip.github.io/numbot/products/#product/qnbot"><i data-icon="chat"></i><h3>qnbot</h3><p data-en="Answer store questions and hand off to an agent.">结合店铺知识库回复千牛消息。</p></a>
+          <a href="https://b8vipvip.github.io/numbot/products/#product/GPTWork"><i data-icon="spark"></i><h3>GPTWork</h3><p data-en="Save your preferred model and reasoning level.">保存常用模型与推理偏好。</p></a>
+          <a href="https://b8vipvip.github.io/numbot/products/#product/koshop"><i data-icon="shop"></i><h3>koshop</h3><p data-en="Manage your digital store, orders and support.">管理数字商品、发货与售后。</p></a>
+        </div>
+      </section>
       <section class="wrap faq">
         <h2 data-en="Common questions">常见问题</h2>
         <div id="questions"></div>
@@ -96,6 +112,7 @@
   <footer>
     <div class="wrap">
       <span>© 2026 Numbot AI</span>
+      <a href="https://b8vipvip.github.io/numbot/products/" data-en="Products">产品中心</a>
       <a href="#play" data-en="Playground">模型体验</a>
       <a href="#docs" data-en="API docs">API 文档</a>
       <a href="#privacy" data-en="Data & privacy">数据与隐私</a>

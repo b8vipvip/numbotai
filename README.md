@@ -4,7 +4,9 @@
 
 面向 `numbot.cn` 的中英文多模态模型官网、体验页和邀请制 API 网关。首版面向单台服务器和有限数量的受邀用户。仓库不包含模型权重、生产密钥或用户数据。
 
-[访问 GitHub Pages 静态官网](https://b8vipvip.github.io/numbotai/) · [模型示例](https://b8vipvip.github.io/numbotai/#play) · [API 文档](https://b8vipvip.github.io/numbotai/#docs)
+[访问 GitHub Pages 静态官网](https://b8vipvip.github.io/numbotai/) · [产品中心](https://b8vipvip.github.io/numbot/products/) · [模型示例](https://b8vipvip.github.io/numbotai/#play) · [API 文档](https://b8vipvip.github.io/numbotai/#docs)
+
+本仓库维护模型官网。产品目录由 [numbot](https://github.com/b8vipvip/numbot) 维护，首页、导航和页脚都可以直接进入产品中心。该仓库也包含整合版官网与网关。
 
 ![Numbot AI 官网主视觉](public/sky.webp)
 

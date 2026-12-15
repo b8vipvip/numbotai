@@ -45,3 +45,15 @@ test('static build handles a different origin and rejects accidental extra outpu
   writeFileSync(join(dir,'.env'),'')
   assert.throws(()=>buildPages(dir),/Unexpected output file/)
 })
+
+test('the standalone homepage points to the published product center and its four featured entries',t=>{
+  const dir = output(t)
+  buildPages(dir)
+  const root = 'https://b8vipvip.github.io/numbot/products/'
+  const html = readFileSync(join(dir,'index.html'),'utf8')
+  assert.ok(html.includes('href="'+root+'"'))
+  for (const name of ['chat2api','qnbot','GPTWork','koshop']) {
+    assert.ok(html.includes('href="'+root+'#product/'+name+'"'))
+  }
+  assert.ok(!html.includes('href="./products/'))
+})
