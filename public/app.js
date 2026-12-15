@@ -2,6 +2,9 @@ const $ = selector => document.querySelector(selector)
 const all = selector => [...document.querySelectorAll(selector)]
 const page = $('#page')
 const icons = {
+  terminal:'<rect x="2" y="4" width="20" height="16" rx="3"/><path d="m6 9 3 3-3 3m6 0h5"/>',
+  play:'<circle cx="12" cy="12" r="9.5"/><path d="m10 8 6 4-6 4Z" fill="currentColor" stroke="none"/>',
+  shop:'<path d="M4 8h16l1 13H3L4 8Zm4 2V7a4 4 0 1 1 8 0v3"/>',
   globe:'<circle cx="12" cy="12" r="9.5"/><ellipse cx="12" cy="12" rx="4.3" ry="9.5"/><path d="M3 12h18"/>',
   down:'<path d="m6 9 6 6 6-6"/>',
   grid:'<rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/>',
@@ -42,14 +45,26 @@ function menu(id,open) {
 function closeMenus() { menu('#menu',false); menu('#language',false) }
 document.addEventListener('click',e=>{
   if (e.target.closest('.skip')) { e.preventDefault(); $('#content').focus(); return }
+  const section = e.target.closest('#nav a[href^="#"]')
+  if (section && $('#nav').classList.contains('open') && !e.metaKey && !e.ctrlKey && !e.shiftKey && !e.altKey) {
+    requestAnimationFrame(() => {
+      const heading = $(section.hash === '#capabilities' ? '#capabilities h2' :
+        section.hash === '#home' ? '#home h1' : '#page h1')
+      if (heading) { heading.tabIndex = -1; heading.focus({preventScroll:true}) }
+    })
+  }
   const toggle = e.target.closest('#menu,#language')
   const wasOpen = toggle?.getAttribute('aria-expanded') === 'true'
   closeMenus()
-  if (toggle) menu('#'+toggle.id,!wasOpen)
+  if (toggle) {
+    menu('#'+toggle.id,!wasOpen)
+    if (toggle.id === 'menu' && !wasOpen) $('#nav a').focus({preventScroll:true})
+  }
   if (e.target.closest('[data-lang]')) {
     lang = Number(e.target.closest('[data-lang]').dataset.lang)
     try {localStorage.setItem('language',t('zh','en'))} catch {}
     render(false)
+    $('#language').focus()
   }
   const copy = e.target.closest('[data-copy]')
   if (copy) copyText(copy.closest('.snippet,.bubble').querySelector('pre'))
@@ -61,7 +76,11 @@ document.addEventListener('click',e=>{
     panel.querySelectorAll('[data-code]')[codeIndex].focus({preventScroll:true})
   }
 })
-document.addEventListener('keydown',e=>{ if (e.key === 'Escape') closeMenus() })
+document.addEventListener('keydown',e=>{ if (e.key === 'Escape') {
+  const activeMenu = $('.open#nav') ? $('#menu') : !$('#languages').hidden ? $('#language') : null
+  closeMenus()
+  activeMenu?.focus()
+} })
 async function copyText(el){
   try {
     await navigator.clipboard.writeText(el.textContent)
@@ -213,8 +232,8 @@ function pricing() {
 function policies(privacy) {
   page.innerHTML = privacy ? title(t('数据与隐私','Data & privacy'))+
     section(t('浏览与体验','Browsing and examples'),t(
-      '语言偏好保存在本地浏览器。预设示例不调用推理服务。密钥、真实对话与待发送图片仅保留在当前页面内存中，刷新或断开连接即可清除。',
-      'Your browser stores your language choice. Preset examples do not use inference. Keys, live chats and attached images stay in page memory until you refresh or disconnect.'))+
+      '语言偏好和产品收藏保存在本地浏览器。分享筛选或对比链接时，链接会包含相应的筛选条件或产品名称。预设示例不调用推理服务。密钥、真实对话与待发送图片仅保留在当前页面内存中，刷新或断开连接即可清除。',
+      'Your browser stores your language choice and product bookmarks. Shared links include the selected filters or product names. Preset examples do not use inference. Keys, live chats and attached images stay in page memory until you refresh or disconnect.'))+
     section(t('网关记录','Gateway records'),t(
       '网关会转发你提交的消息、对话上下文与图片。它不在数据库中保存对话正文或图片，也不以这些内容训练模型。网关保存密钥摘要、标签、启用状态、限流计数和每月请求量、图片数及 Token 汇总，直至运营方清除。',
       'The gateway forwards submitted messages, history and images. It neither stores that content in its database nor uses it for training. It retains key hashes, labels, status, rate counters and monthly request, image and token totals until the operator removes them.'))+
@@ -439,7 +458,17 @@ function dashboard(){
     $('#disconnect').onclick = disconnect
   }
 }
+// Use the same product links as the integrated Numbot deployment.
+function productRoute(hash) {
+  const legacy = /^#(?:products(?:\?|$)|product\/|compare\?|(?:scenes|featured|about|faq)$)/.test(hash)
+  return legacy ? 'https://b8vipvip.github.io/numbot/products/' + hash : null
+}
 function render(scroll=true) {
+  const legacy = productRoute(location.hash)
+  if (legacy) {
+    location.replace(legacy)
+    return
+  }
   const [route,example] = location.hash.slice(1).split('/')
   const routes = new Map([
     ['docs',docs], ['pricing',pricing], ['console',dashboard],
